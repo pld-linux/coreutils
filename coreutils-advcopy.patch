@@ -710,7 +710,7 @@
 +  x->progress_bar = false;
    x->set_mode = false;
    x->mode = 0;
- 
+   x->owner = (uid_t) -1;
 @@ -1049,7 +1174,7 @@
    cp_option_init (&x);
  

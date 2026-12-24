@@ -11,7 +11,7 @@ Summary:	GNU Core-utils - basic command line utilities
 Summary(pl.UTF-8):	GNU Core-utils - podstawowe narzędzia działające z linii poleceń
 Name:		coreutils
 Version:	9.13
-Release:	1
+Release:	2
 License:	GPL v3+
 Group:		Applications/System
 Source0:	https://ftp.gnu.org/gnu/coreutils/%{name}-%{version}.tar.xz
@@ -36,7 +36,7 @@ Patch10:	tests.patch
 Patch11:	%{name}-readutmp-sd-booted.patch
 Patch12:	%{name}-pld-os-name.patch
 Patch13:	%{name}-x32-physmem-test.patch
-URL:		http://www.gnu.org/software/coreutils/
+URL:		https://www.gnu.org/software/coreutils/
 BuildRequires:	acl-devel
 BuildRequires:	attr-devel
 BuildRequires:	autoconf >= 2.69
@@ -330,7 +330,7 @@ rm -rf $RPM_BUILD_ROOT
 %config(noreplace) /etc/shrc.d/colorls.sh
 %config(noreplace) /etc/shrc.d/%{name}.sh
 %dir %{_libexecdir}/coreutils
-%attr(755,root,root) %{_libexecdir}/coreutils/libstdbuf.so
+%{_libexecdir}/coreutils/libstdbuf.so
 %{_mandir}/man1/arch.1*
 %{_mandir}/man1/b2sum.1*
 %{_mandir}/man1/base32.1*

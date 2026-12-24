@@ -7,14 +7,14 @@ Tests taken out of the test lists:
   split/r-chunk            likewise
 
   acl tests                libcoreutils.a pulls smack symbols in via file-has-acl
-  test-regex-el            glibc bug 20381, Greek sigma case folding differs with a
-                           fastmap; drop this once glibc is fixed
 
 Environment assumptions of the remaining tests:
   read-file test           /etc/resolv.conf is not readable on the builders
   envvar-check             COLUMNS is set in the build environment
   realpath                 run the freshly built binary, not the installed one
   nohup                    no controlling terminal on the builders
+  other-fs-tmpdir          under set -x mksh keeps tracing into the file a function
+                           call had its stderr redirected to
 
 diff -ruN coreutils-8.27.orig/gnulib-tests/gnulib.mk coreutils-8.27/gnulib-tests/gnulib.mk
 --- coreutils-8.27.orig/gnulib-tests/gnulib.mk	2017-03-09 04:52:57.000000000 +0100
@@ -106,15 +106,6 @@ diff -ruN coreutils-8.27.orig/gnulib-tests/gnulib.mk coreutils-8.27/gnulib-tests
  EXTRA_DIST += nap.h test-lchown.h test-lchown.c signature.h macros.h
  
  ## end   gnulib module lchown-tests
-@@ -3067,7 +3067,7 @@
- 
- ## begin gnulib module regex-tests
- 
--TESTS += test-regex test-regex-el test-regex-en test-regex-tr
-+TESTS += test-regex test-regex-en test-regex-tr
- TESTS_ENVIRONMENT += LOCALE_EN_UTF8='@LOCALE_EN_UTF8@'
- check_PROGRAMS += test-regex test-regex-el test-regex-en test-regex-tr
- test_regex_LDADD = $(LDADD) $(LIBUNISTRING) $(SETLOCALE_LIB) $(MBRTOWC_LIB) @LIBINTL@ $(LIBC32CONV) $(LIBTHREAD)
 @@ -4465,9 +4465,9 @@
  
  ## begin gnulib module utimens-tests
@@ -253,20 +244,6 @@ diff -ruN coreutils-8.27.orig/tests/misc/nohup.sh coreutils-8.27/tests/misc/nohu
  
  nohup no-such-command 2> err
  errno=$?
-diff -ruN coreutils-8.27.orig/tests/misc/printenv.sh coreutils-8.27/tests/misc/printenv.sh
---- coreutils-8.27.orig/tests/env/printenv.sh	2017-01-01 23:34:24.000000000 +0100
-+++ coreutils-8.27/tests/env/printenv.sh	2017-06-10 20:43:44.597627268 +0200
-@@ -27,8 +27,8 @@
- # env's output the same way as that of printenv and works around a bug
- # on aarch64 at least where libc's execvp reverses the order of the
- # output.
--env -- env | grep -Ev '^(_|LD_PRELOAD)=' > exp || framework_failure_
--env -- printenv | grep -Ev '^(_|LD_PRELOAD)=' > out || fail=1
-+env -- env | grep -Ev '^(_|LD_PRELOAD|RANDOM=)=' > exp || framework_failure_
-+env -- printenv | grep -Ev '^(_|LD_PRELOAD|RANDOM=)=' > out || fail=1
- compare exp out || fail=1
- 
- # POSIX is clear that environ may, but need not be, sorted.
 diff -ruN coreutils-8.27.orig/tests/misc/realpath.sh coreutils-8.27/tests/misc/realpath.sh
 --- coreutils-8.27.orig/tests/misc/realpath.sh	2017-01-01 23:34:24.000000000 +0100
 +++ coreutils-8.27/tests/misc/realpath.sh	2017-06-10 20:43:44.597627268 +0200
@@ -411,3 +388,11 @@ diff -ruN coreutils-9.12.orig/tests/envvar-check coreutils-9.12/tests/envvar-che
    DF_BLOCK_SIZE
    DU_BLOCK_SIZE
    ENV
+diff -ruN coreutils-9.13.orig/tests/other-fs-tmpdir coreutils-9.13/tests/other-fs-tmpdir
+--- coreutils-9.13.orig/tests/other-fs-tmpdir
++++ coreutils-9.13/tests/other-fs-tmpdir
+@@ -52,4 +52,3 @@ Set your environment variable CANDIDATE_TMP_DIRS to make
+ this test use a different list."
+ fi
+ 
+-test "$VERBOSE" = yes && set -x

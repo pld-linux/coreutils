@@ -72,7 +72,7 @@
  #define ORPHAN_COST(n)	(EQUIV (150) / ((n) + 2))
  
  /* Bonus for breaking a line at the end of a sentence.  */
-@@ -113,11 +118,81 @@ typedef long int COST;
+@@ -113,11 +118,75 @@ typedef long int COST;
  #define MAXWORDS	1000
  #define MAXCHARS	5000
  
@@ -101,7 +101,7 @@
 +  /* A unibyte locale decodes every byte, including ones it calls unprintable;
 +     such a byte occupies one column, as it did before fmt knew about wide
 +     characters at all.  */
-+  return MB_CUR_MAX == 1 && wc < 0x100 ? 1 : 0;
++  return MB_CUR_MAX == 1 ? 1 : 0;
 +}
 +
 +static mbbuf_t input_buf;
@@ -133,13 +133,7 @@
 +  char buf[MB_LEN_MAX];
 +  size_t n = c32rtomb (buf, c, &mbs);
 +  if (n == (size_t) -1)
-+    {
-+      /* In a unibyte locale every byte decodes to a character, including
-+         bytes the locale cannot encode back; write such a one as it came.  */
-+      if (MB_CUR_MAX == 1 && c < 0x100)
-+        return putchar (c) == EOF ? WEOF : c;
-+      return WEOF;
-+    }
++    return WEOF;
 +  if (fwrite (buf, 1, n, stdout) < n)
 +    return WEOF;
 +  return c;
@@ -157,7 +151,7 @@
  
  /* Size of a tab stop, for expansion on input and re-introduction on
     output.  */
-@@ -132,8 +207,9 @@ struct Word
+@@ -132,8 +201,9 @@ struct Word
  
      /* Static attributes determined during input.  */
  
@@ -169,7 +163,7 @@
      int space;			/* the size of the following space */
      unsigned int paren:1;	/* starts with open paren */
      unsigned int period:1;	/* ends in [.?!])* */
-@@ -142,7 +218,7 @@ struct Word
+@@ -142,7 +212,7 @@ struct Word
  
      /* The remaining fields are computed during the optimization.  */
  
@@ -178,7 +172,7 @@
      COST best_cost;		/* cost of best paragraph starting here */
      WORD *next_break;		/* break which achieves best_cost */
    };
-@@ -152,16 +228,16 @@ struct Word
+@@ -152,16 +222,16 @@ struct Word
  static void set_prefix (char *p);
  static bool fmt (FILE *f, char const *);
  static bool get_paragraph (FILE *f);
@@ -201,7 +195,7 @@
  static void put_paragraph (WORD *finish);
  static void put_line (WORD *w, int indent);
  static void put_word (WORD *w);
-@@ -181,8 +257,11 @@ static bool split;
+@@ -181,8 +251,11 @@ static bool split;
  /* If true, don't preserve inter-word spacing (default false).  */
  static bool uniform;
  
@@ -214,7 +208,7 @@
  
  /* User-supplied maximum line width (default WIDTH).  The only output
     lines longer than this will each comprise a single word.  */
-@@ -190,14 +269,14 @@ static int max_width = WIDTH;
+@@ -190,14 +263,14 @@ static int max_width = WIDTH;
  
  /* Values derived from the option values.  */
  
@@ -234,7 +228,7 @@
  
  /* The preferred width of text lines, set to LEEWAY % less than max_width.  */
  static int goal_width;
-@@ -212,10 +291,10 @@ static int out_column;
+@@ -212,10 +285,10 @@ static int out_column;
  
  /* Space for the paragraph text -- longer paragraphs are handled neatly
     (cf. flush_paragraph()).  */
@@ -247,7 +241,7 @@
  
  /* The words of a paragraph -- longer paragraphs are handled neatly
     (cf. flush_paragraph()).  */
-@@ -247,16 +326,16 @@ static int other_indent;
+@@ -247,16 +320,16 @@ static int other_indent;
     prefix (next_prefix_indent).  See get_paragraph() and copy_rest().  */
  
  /* The last character read from the input file.  */
@@ -267,7 +261,7 @@
  
  void
  usage (int status)
-@@ -293,7 +372,11 @@ The option -WIDTH is an abbreviated form
+@@ -293,7 +366,11 @@ The option -WIDTH is an abbreviated form
  "));
        oputs (_("\
    -u, --uniform-spacing\n\
@@ -280,7 +274,7 @@
  "));
        oputs (_("\
    -w, --width=WIDTH\n\
-@@ -321,6 +404,7 @@ static struct option const long_options[
+@@ -321,6 +398,7 @@ static struct option const long_options[
    {"split-only", no_argument, NULL, 's'},
    {"tagged-paragraph", no_argument, NULL, 't'},
    {"uniform-spacing", no_argument, NULL, 'u'},
@@ -288,7 +282,7 @@
    {"width", required_argument, NULL, 'w'},
    {"goal", required_argument, NULL, 'g'},
    {GETOPT_HELP_OPTION_DECL},
-@@ -344,6 +428,8 @@ main (int argc, char **argv)
+@@ -344,6 +422,8 @@ main (int argc, char **argv)
  
    atexit (close_stdout);
  
@@ -297,7 +291,7 @@
    if (argc > 1 && argv[1][0] == '-' && c_isdigit (argv[1][1]))
      {
        /* Old option syntax; a dash followed by one or more digits.  */
-@@ -355,7 +441,7 @@ main (int argc, char **argv)
+@@ -355,7 +435,7 @@ main (int argc, char **argv)
        argc--;
      }
  
@@ -306,7 +300,7 @@
                                   long_options, NULL))
           != -1)
      switch (optchar)
-@@ -383,6 +469,10 @@ main (int argc, char **argv)
+@@ -383,6 +463,10 @@ main (int argc, char **argv)
          uniform = true;
          break;
  
@@ -317,7 +311,7 @@
        case 'w':
          max_width_option = optarg;
          break;
-@@ -462,26 +552,45 @@ main (int argc, char **argv)
+@@ -462,26 +546,45 @@ main (int argc, char **argv)
  }
  
  /* Trim space from the front and back of the string P, yielding the prefix,
@@ -373,7 +367,7 @@
  }
  
  /* Read F and send formatted output to stdout.
-@@ -493,6 +602,7 @@ static bool
+@@ -493,6 +596,7 @@ static bool
  fmt (FILE *f, char const *file)
  {
    fadvise (f, FADVISE_SEQUENTIAL);
@@ -381,7 +375,7 @@
    tabs = false;
    other_indent = 0;
    next_char = get_prefix (f);
-@@ -569,24 +679,24 @@ set_other_indent (bool same_paragraph)
+@@ -569,24 +673,24 @@ set_other_indent (bool same_paragraph)
  static bool
  get_paragraph (FILE *f)
  {
@@ -413,7 +407,7 @@
        c = get_prefix (f);
      }
  
-@@ -643,24 +753,24 @@ get_paragraph (FILE *f)
+@@ -643,24 +747,24 @@ get_paragraph (FILE *f)
     that failed to match the prefix.  In the latter, C is \n or EOF.
     Return the character (\n or EOF) ending the line.  */
  
@@ -449,7 +443,7 @@
      }
    return c;
  }
-@@ -670,11 +780,11 @@ copy_rest (FILE *f, int c)
+@@ -670,11 +774,11 @@ copy_rest (FILE *f, int c)
     otherwise false.  */
  
  static bool
@@ -464,7 +458,7 @@
  }
  
  /* Read a line from input file F, given first non-blank character C
-@@ -685,11 +795,11 @@ same_para (int c)
+@@ -685,11 +789,11 @@ same_para (int c)
  
     Return the first non-blank character of the next line.  */
  
@@ -479,7 +473,7 @@
    WORD *end_of_word;
  
    end_of_parabuf = &parabuf[MAXCHARS];
-@@ -701,6 +811,7 @@ get_line (FILE *f, int c)
+@@ -701,6 +805,7 @@ get_line (FILE *f, int c)
        /* Scan word.  */
  
        word_limit->text = wptr;
@@ -487,7 +481,7 @@
        do
          {
            if (wptr == end_of_parabuf)
-@@ -709,10 +820,12 @@ get_line (FILE *f, int c)
+@@ -709,10 +814,12 @@ get_line (FILE *f, int c)
                flush_paragraph ();
              }
            *wptr++ = c;
@@ -497,13 +491,13 @@
          }
 -      while (c != EOF && !c_isspace (c));
 -      in_column += word_limit->length = wptr - word_limit->text;
-+      while (c != WEOF && !isspace (c));
++      while (c != WEOF && !c_isspace (c));
 +      word_limit->length = wptr - word_limit->text;
 +      in_column += word_limit->width;
        check_punctuation (word_limit);
  
        /* Scan inter-word space.  */
-@@ -720,11 +833,11 @@ get_line (FILE *f, int c)
+@@ -720,11 +827,11 @@ get_line (FILE *f, int c)
        start = in_column;
        c = get_space (f, c);
        word_limit->space = in_column - start;
@@ -519,7 +513,7 @@
        if (word_limit == end_of_word)
          {
            set_other_indent (true);
-@@ -732,33 +845,33 @@ get_line (FILE *f, int c)
+@@ -732,33 +839,33 @@ get_line (FILE *f, int c)
          }
        word_limit++;
      }
@@ -561,7 +555,7 @@
          }
        c = get_space (f, c);
      }
-@@ -768,21 +881,21 @@ get_prefix (FILE *f)
+@@ -768,21 +875,21 @@ get_prefix (FILE *f)
  /* Read blank characters from input file F, starting with C, and keeping
     in_column up-to-date.  Return first non-blank character.  */
  
@@ -588,7 +582,7 @@
      }
  }
  
-@@ -791,9 +904,9 @@ get_space (FILE *f, int c)
+@@ -791,12 +898,12 @@ get_space (FILE *f, int c)
  static void
  check_punctuation (WORD *w)
  {
@@ -600,8 +594,12 @@
 +  wchar_t fin = *finish;
  
    w->paren = isopen (*start);
-   w->punct = !! ispunct (fin);
-@@ -817,10 +930,10 @@ flush_paragraph (void)
+-  w->punct = !! ispunct (fin);
++  w->punct = !! c32ispunct (fin);
+   while (start < finish && isclose (*finish))
+     finish--;
+   w->period = isperiod (*finish);
+@@ -817,10 +924,10 @@ flush_paragraph (void)
  
    if (word_limit == word)
      {
@@ -616,7 +614,7 @@
        wptr = parabuf;
        return;
      }
-@@ -852,7 +965,8 @@ flush_paragraph (void)
+@@ -852,7 +959,8 @@ flush_paragraph (void)
    /* Copy text of words down to start of parabuf -- we use memmove because
       the source and target may overlap.  */
  
@@ -626,7 +624,7 @@
    shift = split_point->text - parabuf;
    wptr -= shift;
  
-@@ -876,53 +990,53 @@ static void
+@@ -876,53 +984,53 @@ static void
  fmt_paragraph (void)
  {
    WORD *w;
@@ -696,7 +694,7 @@
  }
  
  /* Work around <https://gcc.gnu.org/PR109628>.  */
-@@ -952,33 +1066,33 @@ base_cost (WORD *this)
+@@ -952,33 +1060,33 @@ base_cost (WORD *this)
        else if ((this - 1)->punct)
          cost -= PUNCT_BONUS;
        else if (this > word + 1 && (this - 2)->final)
@@ -736,7 +734,7 @@
        cost += RAGGED_COST (n);
      }
    return cost;
-@@ -1005,8 +1119,9 @@ put_line (WORD *w, int indent)
+@@ -1005,8 +1113,9 @@ put_line (WORD *w, int indent)
  
    out_column = 0;
    put_space (prefix_indent);
@@ -748,7 +746,7 @@
    put_space (indent - out_column);
  
    endline = w->next_break - 1;
-@@ -1016,8 +1131,8 @@ put_line (WORD *w, int indent)
+@@ -1016,8 +1125,8 @@ put_line (WORD *w, int indent)
        put_space (w->space);
      }
    put_word (w);
@@ -759,7 +757,7 @@
  
    if (ferror (stdout))
      write_error ();
-@@ -1028,10 +1143,10 @@ put_line (WORD *w, int indent)
+@@ -1028,10 +1137,10 @@ put_line (WORD *w, int indent)
  static void
  put_word (WORD *w)
  {
@@ -773,7 +771,7 @@
  }
  
  /* Output to stdout SPACE spaces, or equivalent tabs.  */
-@@ -1048,13 +1163,13 @@ put_space (int space)
+@@ -1048,13 +1157,13 @@ put_space (int space)
        if (out_column + 1 < tab_target)
          while (out_column < tab_target)
            {
@@ -804,7 +802,7 @@
  @optItemx{fmt,--width,=@var{width}}
 --- coreutils-9.12/tests/fmt/base.pl.orig
 +++ coreutils-9.12/tests/fmt/base.pl
-@@ -27,6 +27,10 @@ my @Tests =
+@@ -27,11 +27,18 @@ my @Tests =
       ['8-bit-pfx', qw (-p 'ç'),
        {IN=> "ça\nçb\n"},
        {OUT=>"ça b\n"}],
@@ -815,6 +813,14 @@
       ['wide-1', '-w 32768',
        {ERR => "fmt: invalid width: '32768': $limits->{ERANGE}\n"}, {EXIT => 1}],
       ['wide-2', '-w 2147483647',
+       {ERR => "fmt: invalid width: '2147483647': $limits->{ERANGE}\n"},
+       {EXIT => 1}],
++     # only blanks end a word, whatever the ctype table says about its bytes
++     ['wide-3', '-w 4', {IN=> "ab\xe0\xa4\x83cd\n"},
++      {OUT=> "ab\xe0\xa4\x83cd\n"}, {ENV => 'LC_ALL=C.UTF-8'}],
+      ['bad-suffix', '-72x',	{IN=> ''},
+       {ERR => "fmt: invalid width: '72x'\n"}, {EXIT => 1}],
+      ['no-file', 'no-such-file',
 --- coreutils-9.12/tests/fmt/invalid-prefix.sh.orig
 +++ coreutils-9.12/tests/fmt/invalid-prefix.sh
 @@ -0,0 +1,44 @@
