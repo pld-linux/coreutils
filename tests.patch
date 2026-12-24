@@ -168,17 +168,17 @@ diff -ruN coreutils-8.27.orig/tests/local.mk coreutils-8.27/tests/local.mk
    tests/sort/sort-locale.sh			\
    tests/sort/sort-merge.pl			\
 -  tests/sort/sort-merge-fdlimit.sh		\
+   tests/sort/sort-merge-race.sh			\
    tests/sort/sort-month.sh			\
    tests/sort/sort-exit-early.sh			\
-   tests/sort/sort-rand.sh			\
 @@ -470,7 +468,6 @@
    tests/sort/sort-unique-segv.sh		\
    tests/sort/sort-version.sh			\
    tests/sort/sort-NaN-infloop.sh		\
 -  tests/sort/sort-u-FMR.sh			\
    tests/split/filter.sh				\
+   tests/split/reopen-race.sh			\
    tests/split/suffix-auto-length.sh		\
-   tests/split/suffix-length.sh			\
 @@ -480,7 +477,6 @@
    tests/split/lines.sh				\
    tests/split/line-bytes.sh			\
@@ -254,8 +254,8 @@ diff -ruN coreutils-8.27.orig/tests/misc/nohup.sh coreutils-8.27/tests/misc/nohu
  nohup no-such-command 2> err
  errno=$?
 diff -ruN coreutils-8.27.orig/tests/misc/printenv.sh coreutils-8.27/tests/misc/printenv.sh
---- coreutils-8.27.orig/tests/misc/printenv.sh	2017-01-01 23:34:24.000000000 +0100
-+++ coreutils-8.27/tests/misc/printenv.sh	2017-06-10 20:43:44.597627268 +0200
+--- coreutils-8.27.orig/tests/env/printenv.sh	2017-01-01 23:34:24.000000000 +0100
++++ coreutils-8.27/tests/env/printenv.sh	2017-06-10 20:43:44.597627268 +0200
 @@ -27,8 +27,8 @@
  # env's output the same way as that of printenv and works around a bug
  # on aarch64 at least where libc's execvp reverses the order of the

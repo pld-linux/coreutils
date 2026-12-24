@@ -27,13 +27,13 @@
  #include <config.h>
 +#include <wchar.h>
 +#include <stdlib.h>
- #include <stdio.h>
  #include <sys/types.h>
  #include <getopt.h>
+ 
 @@ -28,6 +30,9 @@
- #include "c-ctype.h"
  #include "system.h"
  #include "fadvise.h"
+ #include "stdio--.h"
 +#include "ioblksize.h"
 +#include "mbbuf.h"
 +#include <uchar.h>

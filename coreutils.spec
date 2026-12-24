@@ -10,12 +10,12 @@
 Summary:	GNU Core-utils - basic command line utilities
 Summary(pl.UTF-8):	GNU Core-utils - podstawowe narzędzia działające z linii poleceń
 Name:		coreutils
-Version:	9.12
-Release:	2
+Version:	9.13
+Release:	1
 License:	GPL v3+
 Group:		Applications/System
 Source0:	https://ftp.gnu.org/gnu/coreutils/%{name}-%{version}.tar.xz
-# Source0-md5:	d7451ac748c319e6e1bc30e9ec63956c
+# Source0-md5:	90779f04d7208118ec064580d92177d7
 Source1:	%{name}-non-english-man-pages.tar.bz2
 # Source1-md5:	f7c986ebc74ccb8d08ed70141063f14c
 Source2:	DIR_COLORS
@@ -36,12 +36,11 @@ Patch10:	tests.patch
 Patch11:	%{name}-readutmp-sd-booted.patch
 Patch12:	%{name}-pld-os-name.patch
 Patch13:	%{name}-x32-physmem-test.patch
-Patch14:	%{name}-env-quote-tty.patch
 URL:		http://www.gnu.org/software/coreutils/
 BuildRequires:	acl-devel
 BuildRequires:	attr-devel
 BuildRequires:	autoconf >= 2.69
-BuildRequires:	automake >= 1:1.11.2
+BuildRequires:	automake >= 1:1.16.2
 BuildRequires:	gcc >= 5:3.2
 BuildRequires:	gettext-tools >= 0.19.2
 BuildRequires:	gmp-devel
@@ -132,7 +131,6 @@ Programy zawarte w tym pakiecie to:
 %patch -P10 -p1
 %patch -P11 -p1
 %patch -P12 -p1
-%patch -P14 -p1
 %ifarch x32
 %patch -P13 -p1
 %endif

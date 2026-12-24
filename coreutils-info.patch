@@ -1,5 +1,5 @@
---- coreutils-9.10/doc/coreutils.texi.org	2026-02-04 18:38:10.433165298 +0100
-+++ coreutils-9.10/doc/coreutils.texi	2026-02-04 18:39:05.443516218 +0100
+--- coreutils-9.13/doc/coreutils.texi.orig	2026-12-23 15:08:10.000000000 +0100
++++ coreutils-9.13/doc/coreutils.texi	2026-12-24 14:46:47.206405190 +0100
 @@ -24,120 +24,113 @@
  @syncodeindex pg cp
  @syncodeindex vr cp
@@ -541,7 +541,7 @@
  
  
  File timestamps
-@@ -1705,16 +1691,16 @@ These commands read and write entire fil
+@@ -1753,16 +1739,16 @@ These commands read and write entire fil
  in some way.
  
  @menu
@@ -566,7 +566,7 @@
  @section @command{cat}: Concatenate and write files
  
  @pindex cat
-@@ -1799,7 +1785,7 @@ cat
+@@ -1847,7 +1833,7 @@ cat
  @end example
  
  
@@ -575,7 +575,7 @@
  @section @command{tac}: Concatenate and write files in reverse
  
  @pindex tac
-@@ -1856,7 +1842,7 @@ tac -r -s 'x\|[^x]'
+@@ -1904,7 +1890,7 @@ tac -r -s 'x\|[^x]'
  @end example
  
  
@@ -584,7 +584,7 @@
  @section @command{nl}: Number lines and write files
  
  @pindex nl
-@@ -2002,7 +1988,7 @@ Use @var{number} characters for line num
+@@ -2050,7 +2036,7 @@ Use @var{number} characters for line num
  @exitstatus
  
  
@@ -593,7 +593,7 @@
  @section @command{od}: Write files in octal or other formats
  
  @pindex od
-@@ -2250,7 +2236,7 @@ address.
+@@ -2298,7 +2284,7 @@ address.
  @exitstatus
  
  
@@ -602,7 +602,7 @@
  @section @command{base32}: Transform data into printable data
  
  @pindex base32
-@@ -2260,11 +2246,11 @@ address.
+@@ -2308,11 +2294,11 @@ address.
  into (or from) base32 encoded form.  The base32 encoded form uses
  printable ASCII characters to represent binary data.
  The usage and options of this command are precisely the
@@ -617,7 +617,7 @@
  @section @command{base64}: Transform data into printable data
  
  @pindex base64
-@@ -2285,7 +2271,7 @@ The base32 encoding expands data to roug
+@@ -2333,7 +2319,7 @@ The base32 encoding expands data to roug
  The format conforms to
  @uref{https://datatracker.ietf.org/doc/rfc4648/, RFC 4648}.
  
@@ -626,7 +626,7 @@
  
  The program accepts the following options.  Also see @ref{Common options}.
  
-@@ -2332,7 +2318,7 @@ to permit distorted data to be decoded.
+@@ -2380,7 +2366,7 @@ to permit distorted data to be decoded.
  
  @exitstatus
  
@@ -635,7 +635,7 @@
  @section @command{basenc}: Transform data into printable data
  
  @pindex basenc
-@@ -2353,7 +2339,7 @@ The @var{encoding} argument is required.
+@@ -2401,7 +2387,7 @@ The @var{encoding} argument is required.
  @command{basenc} reads from standard input.
  The @option{-w/--wrap},@option{-i/--ignore-garbage},
  @option{-d/--decode} options of this command are precisely the same as
@@ -644,7 +644,7 @@
  
  
  Supported @var{encoding}s are:
-@@ -2472,13 +2458,13 @@ $ printf 01010100 | basenc --base2lsbf -
+@@ -2520,13 +2506,13 @@ $ printf 01010100 | basenc --base2lsbf -
  These commands reformat the contents of files.
  
  @menu
@@ -662,7 +662,7 @@
  @section @command{fmt}: Reformat paragraph text
  
  @pindex fmt
-@@ -2569,7 +2555,7 @@ leaving the code unchanged.
+@@ -2617,7 +2603,7 @@ leaving the code unchanged.
  
  @exitstatus
  
@@ -671,7 +671,7 @@
  @section @command{pr}: Paginate or columnate files for printing
  
  @pindex pr
-@@ -2675,7 +2661,7 @@ Double space the output.
+@@ -2723,7 +2709,7 @@ Double space the output.
  @cindex time formats
  @cindex formatting times
  Format header dates using @var{format}, using the same conventions as
@@ -680,7 +680,7 @@
  Except for directives, which start with
  @samp{%}, characters in @var{format} are printed unchanged.  You can use
  this option to specify an arbitrary string in place of the header date,
-@@ -2867,7 +2853,7 @@ line is never truncated.
+@@ -2915,7 +2901,7 @@ line is never truncated.
  @exitstatus
  
  
@@ -689,7 +689,7 @@
  @section @command{fold}: Wrap input lines to fit in specified width
  
  @pindex fold
-@@ -2933,13 +2919,13 @@ instead.
+@@ -2983,13 +2969,13 @@ instead.
  These commands output pieces of the input.
  
  @menu
@@ -708,7 +708,7 @@
  @section @command{head}: Output the first part of files
  
  @pindex head
-@@ -3009,7 +2995,7 @@ avoid @command{head}, e.g., by using @sa
+@@ -3059,7 +3045,7 @@ avoid @command{head}, e.g., by using @sa
  @exitstatus
  
  
@@ -717,7 +717,7 @@
  @section @command{tail}: Output the last part of files
  
  @pindex tail
-@@ -3250,7 +3236,7 @@ mean either @samp{tail ./+4} or @samp{ta
+@@ -3300,7 +3286,7 @@ mean either @samp{tail ./+4} or @samp{ta
  @exitstatus
  
  
@@ -726,7 +726,7 @@
  @section @command{split}: Split a file into pieces.
  
  @pindex split
-@@ -3490,7 +3476,7 @@ $ seq 100 > k; split -nl/7/33 k
+@@ -3544,7 +3530,7 @@ $ seq 100 > k; split -nl/7/33 k
  @end example
  
  
@@ -735,7 +735,7 @@
  @section @command{csplit}: Split a file into context-determined pieces
  
  @pindex csplit
-@@ -3695,17 +3681,17 @@ These commands generate just a few numbe
+@@ -3749,17 +3735,17 @@ These commands generate just a few numbe
  contents of files.
  
  @menu
@@ -760,7 +760,7 @@
  @section @command{wc}: Print newline, word, and byte or character counts
  
  @pindex wc
-@@ -3858,7 +3844,7 @@ find . -name '*.[ch]' -print0 |
+@@ -3976,7 +3962,7 @@ this"} in the default C locale.  This lo
  @exitstatus
  
  
@@ -769,7 +769,7 @@
  @section @command{sum}: Print checksum and block counts
  
  @pindex sum
-@@ -3904,7 +3890,7 @@ next section) is preferable in new appli
+@@ -4024,7 +4010,7 @@ next section) is preferable in new appli
  @exitstatus
  
  
@@ -778,7 +778,7 @@
  @section @command{cksum}: Print and verify file checksums
  
  @pindex cksum
-@@ -3953,7 +3939,7 @@ for CRC error checking in the ISO/IEC 88
+@@ -4073,7 +4059,7 @@ for CRC error checking in the ISO/IEC 88
  Similar output formats are used for the other legacy checksums
  selectable with @option{--algorithm=crc32b}, and
  @option{--algorithm=sysv} or @option{--algorithm=bsd}
@@ -787,7 +787,7 @@
  
  @item Tagged output format
  With the @option{--algorithm} option selecting non legacy checksums,
-@@ -4201,7 +4187,7 @@ exit nonzero after all warnings have bee
+@@ -4337,7 +4323,7 @@ exit nonzero after all warnings have bee
  Also file name escaping is not used.
  @end table
  
@@ -796,7 +796,7 @@
  @section @command{md5sum}: Print or check MD5 digests
  
  @pindex md5sum
-@@ -4216,7 +4202,7 @@ Also file name escaping is not used.
+@@ -4352,7 +4338,7 @@ Also file name escaping is not used.
  
  @macro legacyDigest
  This is a legacy interface to the more modern @command{cksum} utility.
@@ -805,7 +805,7 @@
  @end macro
  @legacyDigest
  
-@@ -4254,7 +4240,7 @@ The program accepts @ref{cksum common op
+@@ -4390,7 +4376,7 @@ The program accepts @ref{cksum common op
  @exitstatus
  
  
@@ -814,7 +814,7 @@
  @section @command{b2sum}: Print or check BLAKE2 digests
  
  @pindex b2sum
-@@ -4288,7 +4274,7 @@ as the length is automatically determine
+@@ -4424,7 +4410,7 @@ as the length is automatically determine
  @end table
  
  
@@ -823,7 +823,7 @@
  @section @command{sha1sum}: Print or check SHA-1 digests
  
  @pindex sha1sum
-@@ -4350,16 +4336,16 @@ collectively known as the SHA-2 hashes.
+@@ -4486,16 +4472,16 @@ collectively known as the SHA-2 hashes.
  These commands work with (or produce) sorted files.
  
  @menu
@@ -847,7 +847,7 @@
  @section @command{sort}: Sort text files
  
  @pindex sort
-@@ -4632,7 +4618,7 @@ appear earlier in the output instead of
+@@ -4768,7 +4754,7 @@ appear earlier in the output instead of
  Sort by hashing the input keys and then sorting the hash values.
  Choose the hash function at random, ensuring that it is free of
  collisions so that differing keys have differing hash values.  This is
@@ -856,16 +856,16 @@
  except that keys with the same value sort together.
  
  If multiple random sort fields are specified, the same random hash
-@@ -4820,7 +4806,7 @@ Set the number of sorts run in parallel
- @var{n} is set to the number of available processors, but limited
- to 8, as performance gains diminish after that.
- Using @var{n} threads increases the memory usage by
--a factor of log @var{n}.  Also see @ref{nproc invocation}.
-+a factor of log @var{n}.  Also see @ref{nproc}.
+@@ -4891,7 +4877,7 @@ i.e., without @option{--parallel} specif
+ the number of available processors, but limited to 8,
+ as performance gains generally diminish after that.
+ Using @var{n} threads increases the memory usage by a factor of log @var{n}.
+-Also see @ref{nproc invocation}.
++Also see @ref{nproc}.
  
- @optItem{sort,-u,}
- @optItemx{sort,--unique,}
-@@ -4836,7 +4822,7 @@ The commands @code{sort -u} and @code{so
+ @optItem{sort,--random-source,=@var{file}}
+ @cindex random source for sorting
+@@ -4973,7 +4959,7 @@ The commands @code{sort -u} and @code{so
  this equivalence does not extend to arbitrary @command{sort} options.
  For example, @code{sort -n -u} inspects only the value of the initial
  numeric string when checking for uniqueness, whereas @code{sort -n |
@@ -874,7 +874,7 @@
  
  @optZeroTerminated{sort}
  @macro newlineFieldSeparator
-@@ -5062,7 +5048,7 @@ ls */* | sort -t / -k 1,1R -k 2,2
+@@ -5199,7 +5185,7 @@ ls */* | sort -t / -k 1,1R -k 2,2
  @end itemize
  
  
@@ -883,7 +883,7 @@
  @section @command{shuf}: Shuffling text
  
  @pindex shuf
-@@ -5207,7 +5193,7 @@ shuf -r -n 100 -e Head Tail
+@@ -5344,7 +5330,7 @@ shuf -r -n 100 -e Head Tail
  @exitstatus
  
  
@@ -892,7 +892,7 @@
  @section @command{uniq}: Uniquify files
  
  @pindex uniq
-@@ -5229,7 +5215,7 @@ lines that are not repeated, or all repe
+@@ -5366,7 +5352,7 @@ lines that are not repeated, or all repe
  The input need not be sorted, but repeated input lines are detected
  only if they are adjacent.  If you want to discard non-adjacent
  duplicate lines, perhaps you want to use @code{sort -u}.
@@ -901,7 +901,7 @@
  
  @vindex LC_COLLATE
  Comparisons honor the rules specified by the @env{LC_COLLATE}
-@@ -5378,7 +5364,7 @@ compared.
+@@ -5515,7 +5501,7 @@ compared.
  @exitstatus
  
  
@@ -910,7 +910,7 @@
  @section @command{comm}: Compare two sorted files line by line
  
  @pindex comm
-@@ -5497,7 +5483,7 @@ $ comm -12 file1 file2 | wc -l    # numb
+@@ -5640,7 +5626,7 @@ both refer to standard input, i.e., when
  the second as if it were from @var{file2}, and continues alternating in
  this manner until the end of file is reached.
  
@@ -919,7 +919,7 @@
  @section @command{ptx}: Produce permuted indexes
  
  @pindex ptx
-@@ -5951,7 +5937,7 @@ allowed with System V @command{ptx}.
+@@ -6094,7 +6080,7 @@ allowed with System V @command{ptx}.
  @end itemize
  
  
@@ -928,7 +928,7 @@
  @section @command{tsort}: Topological sort
  
  @pindex tsort
-@@ -6114,13 +6100,13 @@ in different ways.
+@@ -6257,13 +6243,13 @@ in different ways.
  @chapter Operating on fields
  
  @menu
@@ -946,7 +946,7 @@
  @section @command{cut}: Print selected parts of lines
  
  @pindex cut
-@@ -6232,7 +6218,7 @@ many fields and want to print all but a
+@@ -6405,7 +6391,7 @@ search for ASCII blanks by invoking @com
  @exitstatus
  
  
@@ -955,7 +955,7 @@
  @section @command{paste}: Merge lines of files
  
  @pindex paste
-@@ -6356,7 +6342,7 @@ $ paste -d '%_' num2 let3 num2
+@@ -6529,7 +6515,7 @@ $ paste -d '%_' num2 let3 num2
  @exitstatus
  
  
@@ -964,7 +964,7 @@
  @section @command{join}: Join lines on a common field
  
  @pindex join
-@@ -6881,13 +6867,13 @@ entire lines as the key.
+@@ -7054,13 +7040,13 @@ entire lines as the key.
  These commands operate on individual characters.
  
  @menu
@@ -982,7 +982,7 @@
  @section @command{tr}: Translate, squeeze, and/or delete characters
  
  @pindex tr
-@@ -7304,7 +7290,7 @@ tr -d -- -axM
+@@ -7477,7 +7463,7 @@ tr -d -- -axM
  @end itemize
  
  
@@ -991,7 +991,7 @@
  @section @command{expand}: Convert tabs to spaces
  
  @pindex expand
-@@ -7369,7 +7355,7 @@ characters) on each line to spaces.
+@@ -7542,7 +7528,7 @@ characters) on each line to spaces.
  @exitstatus
  
  
@@ -1000,7 +1000,7 @@
  @section @command{unexpand}: Convert spaces to tabs
  
  @pindex unexpand
-@@ -7430,14 +7416,14 @@ This chapter describes the @command{ls}
+@@ -7603,14 +7589,14 @@ This chapter describes the @command{ls}
  and @command{vdir}, which list information about files.
  
  @menu
@@ -1020,7 +1020,7 @@
  @section @command{ls}: List directory contents
  
  @pindex ls
-@@ -8103,7 +8089,7 @@ Specifying @option{--color} and no @var{
+@@ -8276,7 +8262,7 @@ Specifying @option{--color} and no @var{
  @option{--color=always}.
  If piping a colored listing through a pager like @command{less},
  use the pager's @option{-R} option to pass the color codes to the terminal.
@@ -1029,7 +1029,7 @@
  
  @vindex LS_COLORS
  @vindex SHELL @r{environment variable, and color}
-@@ -8312,7 +8298,7 @@ be one of the following:
+@@ -8485,7 +8471,7 @@ be one of the following:
  @item +@var{format}
  @vindex LC_TIME
  List timestamps using @var{format}, where @var{format} is interpreted
@@ -1038,7 +1038,7 @@
  For example, @option{--time-style="+%Y-%m-%d %H:%M:%S"} causes
  @command{ls} to list timestamps like @samp{2020-03-30 23:45:56}.  As
  with @command{date}, @var{format}'s interpretation is affected by the
-@@ -8515,7 +8501,7 @@ This is the default unless the output is
+@@ -8641,7 +8627,7 @@ This is the default unless the output is
  @end table
  
  
@@ -1047,7 +1047,7 @@
  @section @command{dir}: Briefly list directory contents
  
  @pindex dir
-@@ -8525,10 +8511,10 @@ This is the default unless the output is
+@@ -8651,10 +8637,10 @@ This is the default unless the output is
  -b}; that is, by default files are listed in columns, sorted vertically,
  and special characters are represented by backslash escape sequences.
  
@@ -1060,7 +1060,7 @@
  @section @command{vdir}: Verbosely list directory contents
  
  @pindex vdir
-@@ -8538,9 +8524,9 @@ and special characters are represented b
+@@ -8664,9 +8650,9 @@ and special characters are represented b
  -b}; that is, by default files are listed in long format and special
  characters are represented by backslash escape sequences.
  
@@ -1072,7 +1072,7 @@
  @section @command{dircolors}: Color setup for @command{ls}
  
  @pindex dircolors
-@@ -8624,16 +8610,16 @@ This chapter describes the commands for
+@@ -8750,16 +8736,16 @@ This chapter describes the commands for
  copying, moving (renaming), and deleting (removing).
  
  @menu
@@ -1096,7 +1096,7 @@
  @section @command{cp}: Copy files and directories
  
  @pindex cp
-@@ -9135,7 +9121,7 @@ option, and overrides the @option{--pres
+@@ -9270,7 +9256,7 @@ option, and overrides the @option{--pres
  @exitstatus
  
  
@@ -1105,7 +1105,7 @@
  @section @command{dd}: Convert and copy a file
  
  @pindex dd
-@@ -9443,7 +9429,7 @@ If neither this nor @samp{fsync} are spe
+@@ -9578,7 +9564,7 @@ If neither this nor @samp{fsync} are spe
  usual with file systems, i.e., output data and metadata may be cached
  in primary memory for some time before the operating system physically
  writes it, and thus output data and metadata may be lost if power is lost.
@@ -1114,7 +1114,7 @@
  This conversion is a GNU extension to POSIX.
  
  @item fsync
-@@ -9720,7 +9706,7 @@ environment variable is set.
+@@ -9855,7 +9841,7 @@ environment variable is set.
  @exitstatus
  
  
@@ -1123,7 +1123,7 @@
  @section @command{install}: Copy files and set attributes
  
  @pindex install
-@@ -9884,7 +9870,7 @@ This option is mutually exclusive with t
+@@ -10021,7 +10007,7 @@ This option is mutually exclusive with t
  @exitstatus
  
  
@@ -1132,7 +1132,7 @@
  @section @command{mv}: Move (rename) files
  
  @pindex mv
-@@ -10046,7 +10032,7 @@ to the system default type for destinati
+@@ -10180,7 +10166,7 @@ to the system default type for destinati
  @exitstatus
  
  
@@ -1141,7 +1141,7 @@
  @section @command{rm}: Remove files or directories
  
  @pindex rm
-@@ -10197,7 +10183,7 @@ predates the development of the @code{ge
+@@ -10341,7 +10327,7 @@ predates the development of the @code{ge
  @exitstatus
  
  
@@ -1150,7 +1150,7 @@
  @section @command{shred}: Remove files more securely
  
  @pindex shred
-@@ -10207,7 +10193,7 @@ predates the development of the @code{ge
+@@ -10351,7 +10337,7 @@ predates the development of the @code{ge
  @command{shred} overwrites devices or files, to help prevent even
  extensive forensics from recovering the data.
  
@@ -1159,7 +1159,7 @@
  and metadata are not actually destroyed.  Only the file's directory
  entry is removed, and the file's storage is reclaimed only when no
  process has the file open and no other directory entry links to the
-@@ -10477,18 +10463,18 @@ Besides directories, other special file
+@@ -10625,18 +10611,18 @@ Besides directories, other special file
  (FIFOs), symbolic links, sockets, and so-called @dfn{special files}.
  
  @menu
@@ -1187,7 +1187,7 @@
  @section @command{link}: Make a hard link via the link syscall
  
  @pindex link
-@@ -10501,7 +10487,7 @@ It is a minimalist interface to the syst
+@@ -10649,7 +10635,7 @@ It is a minimalist interface to the syst
  @code{link} function.  @xref{Hard Links, , , libc,
  The GNU C Library Reference Manual}.
  It avoids the bells and whistles of the more commonly-used
@@ -1196,7 +1196,7 @@
  Synopsis:
  
  @example
-@@ -10527,7 +10513,7 @@ to specify which behavior is desired.
+@@ -10675,7 +10661,7 @@ to specify which behavior is desired.
  @exitstatus
  
  
@@ -1205,7 +1205,7 @@
  @section @command{ln}: Make links between files
  
  @pindex ln
-@@ -10700,7 +10686,7 @@ ln -srv /a/file /tmp
+@@ -10848,7 +10834,7 @@ ln -srv /a/file /tmp
  Relative symbolic links are generated based on their canonicalized
  containing directory, and canonicalized targets.  I.e., all symbolic
  links in these file names will be resolved.
@@ -1214,7 +1214,7 @@
  over relative file name generation, as demonstrated in the following example:
  
  @example
-@@ -10773,7 +10759,7 @@ ln -s ../adir/afile yetanotherfile
+@@ -10921,7 +10907,7 @@ ln -s ../adir/afile yetanotherfile
  @end example
  
  
@@ -1223,7 +1223,7 @@
  @section @command{mkdir}: Make directories
  
  @pindex mkdir
-@@ -10845,7 +10831,7 @@ Print a message for each created directo
+@@ -10993,7 +10979,7 @@ Print a message for each created directo
  @exitstatus
  
  
@@ -1232,7 +1232,7 @@
  @section @command{mkfifo}: Make FIFOs (named pipes)
  
  @pindex mkfifo
-@@ -10884,7 +10870,7 @@ permission bits.  @xref{File permissions
+@@ -11032,7 +11018,7 @@ permission bits.  @xref{File permissions
  @exitstatus
  
  
@@ -1241,7 +1241,7 @@
  @section @command{mknod}: Make block or character special files
  
  @pindex mknod
-@@ -10959,7 +10945,7 @@ Set the mode of created files to @var{mo
+@@ -11107,7 +11093,7 @@ Set the mode of created files to @var{mo
  @exitstatus
  
  
@@ -1250,7 +1250,7 @@
  @section @command{readlink}: Print value of a symlink or canonical file name
  
  @pindex readlink
-@@ -10983,7 +10969,7 @@ of a symbolic link, it produces no outpu
+@@ -11131,7 +11117,7 @@ of a symbolic link, it produces no outpu
  @command{readlink} outputs the absolute name of the given files which contain
  no @file{.}, @file{..} components nor any repeated separators
  (@file{/}) or symbolic links.  The @command{realpath} command is the
@@ -1259,7 +1259,7 @@
  
  @end table
  
-@@ -11052,7 +11038,7 @@ The @command{realpath} command without o
+@@ -11202,7 +11188,7 @@ The @command{realpath} command without o
  @exitstatus
  
  
@@ -1268,7 +1268,7 @@
  @section @command{rmdir}: Remove empty directories
  
  @pindex rmdir
-@@ -11094,7 +11080,7 @@ Give a diagnostic for each successful re
+@@ -11253,7 +11239,7 @@ Give a diagnostic for each successful re
  
  @end table
  
@@ -1277,7 +1277,7 @@
  
  To remove all empty directories under @var{dirname}, including
  directories that become empty because other directories are removed,
-@@ -11111,7 +11097,7 @@ find @var{dirname} -depth -type d -exec
+@@ -11270,7 +11256,7 @@ find @var{dirname} -depth -type d -exec
  @exitstatus
  
  
@@ -1286,7 +1286,7 @@
  @section @command{unlink}: Remove files via the unlink syscall
  
  @pindex unlink
-@@ -11122,7 +11108,7 @@ It is a minimalist interface to the syst
+@@ -11281,7 +11267,7 @@ It is a minimalist interface to the syst
  @code{unlink} function.  @xref{Deleting Files, , , libc,
  The GNU C Library Reference Manual}.  Synopsis:
  It avoids the bells and whistles of the more commonly-used
@@ -1295,7 +1295,7 @@
  
  @example
  unlink @var{filename}
-@@ -11156,14 +11142,14 @@ timestamps, and other information.  Coll
+@@ -11315,14 +11301,14 @@ timestamps, and other information.  Coll
  These commands change file attributes.
  
  @menu
@@ -1315,7 +1315,7 @@
  @section @command{chown}: Change file owner and group
  
  @pindex chown
-@@ -11379,7 +11365,7 @@ chown -hR root /u
+@@ -11538,7 +11524,7 @@ chown -hR root /u
  @end example
  
  
@@ -1324,7 +1324,7 @@
  @section @command{chgrp}: Change group ownership
  
  @pindex chgrp
-@@ -11388,7 +11374,7 @@ chown -hR root /u
+@@ -11547,7 +11533,7 @@ chown -hR root /u
  
  @command{chgrp} changes the group ownership of each given @var{file}
  to @var{group} (which can be either a group name or a numeric group ID)
@@ -1333,7 +1333,7 @@
  Synopsis:
  
  @example
-@@ -11478,7 +11464,7 @@ chgrp -hR staff /u
+@@ -11637,7 +11623,7 @@ chgrp -hR staff /u
  @end example
  
  
@@ -1342,7 +1342,7 @@
  @section @command{chmod}: Change access permissions
  
  @pindex chmod
-@@ -11614,7 +11600,7 @@ chmod -R a=,+rwX dir
+@@ -11773,7 +11759,7 @@ chmod -R a=,+rwX dir
  @end smallexample
  
  
@@ -1351,7 +1351,7 @@
  @section @command{touch}: Change file timestamps
  
  @pindex touch
-@@ -11777,15 +11763,15 @@ how much storage is in use or available,
+@@ -11956,15 +11942,15 @@ how much storage is in use or available,
  file status information, and write buffers to file systems.
  
  @menu
@@ -1373,7 +1373,7 @@
  @section @command{df}: Report file system space usage
  
  @pindex df
-@@ -12070,7 +12056,7 @@ be read and one or more of the options @
+@@ -12249,7 +12235,7 @@ be read and one or more of the options @
  or @option{-x} is used together with a file name argument.
  
  
@@ -1382,7 +1382,7 @@
  @section @command{du}: Estimate file space usage
  
  @pindex du
-@@ -12302,7 +12288,7 @@ be one of the following:
+@@ -12481,7 +12467,7 @@ be one of the following:
  @item +@var{format}
  @vindex LC_TIME
  List timestamps using @var{format}, where @var{format} is interpreted
@@ -1391,7 +1391,7 @@
  For example, @option{--time-style="+%Y-%m-%d %H:%M:%S"} causes
  @command{du} to list timestamps like @samp{2020-07-21 23:45:56}.  As
  with @command{date}, @var{format}'s interpretation is affected by the
-@@ -12393,7 +12379,7 @@ underlying devices.
+@@ -12577,7 +12563,7 @@ underlying devices.
  @exitstatus
  
  
@@ -1400,7 +1400,7 @@
  @section @command{stat}: Report file or file system status
  
  @pindex stat
-@@ -12625,7 +12611,7 @@ with @env{TZ}, libc, The GNU C Library R
+@@ -12811,7 +12797,7 @@ with @env{TZ}, libc, The GNU C Library R
  @exitstatus
  
  
@@ -1409,7 +1409,7 @@
  @section @command{sync}: Synchronize cached writes to persistent storage
  
  @pindex sync
-@@ -12683,7 +12669,7 @@ write barriers, than a global sync(2) us
+@@ -12869,7 +12855,7 @@ write barriers, than a global sync(2) us
  @exitstatus
  
  
@@ -1418,7 +1418,7 @@
  @section @command{truncate}: Shrink or extend the size of a file
  
  @pindex truncate
-@@ -12752,13 +12738,13 @@ the size of each @var{file} based on its
+@@ -12938,13 +12924,13 @@ the size of each @var{file} based on its
  This section describes commands that display text strings.
  
  @menu
@@ -1436,7 +1436,7 @@
  @section @command{echo}: Print a line of text
  
  @pindex echo
-@@ -12781,7 +12767,7 @@ strings cannot be passed to @command{ech
+@@ -12967,7 +12953,7 @@ strings cannot be passed to @command{ech
  It is therefore not advisable to use @command{echo} for printing unknown or
  variable arguments.  The @command{printf} command is recommended as a more
  portable and flexible replacement for tasks historically performed by
@@ -1445,7 +1445,7 @@
  
  The program accepts the following options.  Also see @ref{Common options}.
  Options must precede operands, and the normally-special argument
-@@ -12853,12 +12839,12 @@ POSIX does not require support for any o
+@@ -13054,12 +13040,12 @@ POSIX does not require support for any o
  that the behavior of @command{echo} is implementation-defined if any
  @var{string} contains a backslash or if the first argument is @option{-n}.
  Portable programs should use the @command{printf} command instead.
@@ -1460,7 +1460,7 @@
  @section @command{printf}: Format and print data
  
  @pindex printf
-@@ -13037,7 +13023,7 @@ Options must precede operands.
+@@ -13271,7 +13257,7 @@ Options must precede operands.
  @exitstatus
  
  
@@ -1469,7 +1469,7 @@
  @section @command{yes}: Print a string until interrupted
  
  @pindex yes
-@@ -13067,14 +13053,14 @@ condition of shell @code{if} statements,
+@@ -13301,14 +13287,14 @@ condition of shell @code{if} statements,
  pipeline.
  
  @menu
@@ -1489,7 +1489,7 @@
  @section @command{false}: Do nothing, unsuccessfully
  
  @pindex false
-@@ -13104,7 +13090,7 @@ Portable programs should not assume that
+@@ -13338,7 +13324,7 @@ Portable programs should not assume that
  non-GNU hosts.
  
  
@@ -1498,7 +1498,7 @@
  @section @command{true}: Do nothing, successfully
  
  @pindex true
-@@ -13140,7 +13126,7 @@ This version of @command{true} is implem
+@@ -13374,7 +13360,7 @@ This version of @command{true} is implem
  more secure and faster than a shell script implementation, and may safely
  be used as a dummy shell for the purpose of disabling accounts.
  
@@ -1507,7 +1507,7 @@
  @section @command{test}: Check file types and compare values
  
  @pindex test
-@@ -13508,7 +13494,7 @@ True if either @var{expr1} or @var{expr2
+@@ -13742,7 +13728,7 @@ True if either @var{expr1} or @var{expr2
  @end table
  
  
@@ -1516,7 +1516,7 @@
  @section @command{expr}: Evaluate expressions
  
  @pindex expr
-@@ -13785,11 +13771,11 @@ useful redirection is performed by a sep
+@@ -14019,11 +14005,11 @@ useful redirection is performed by a sep
  it's described here.
  
  @menu
@@ -1530,7 +1530,7 @@
  @section @command{tee}: Redirect output to multiple files or processes
  
  @pindex tee
-@@ -13999,15 +13985,15 @@ tar chof - "$tardir" \
+@@ -14234,15 +14220,15 @@ tar chof - "$tardir" \
  This section describes commands that manipulate file names.
  
  @menu
@@ -1552,7 +1552,7 @@
  @section @command{basename}: Strip directory and suffix from a file name
  
  @pindex basename
-@@ -14085,7 +14071,7 @@ basename -a -s .h include/stdio.h includ
+@@ -14322,7 +14308,7 @@ basename -a -s .h include/stdio.h includ
  @end example
  
  
@@ -1561,7 +1561,7 @@
  @section @command{dirname}: Strip last file name component
  
  @pindex dirname
-@@ -14138,7 +14124,7 @@ dirname stdio.h
+@@ -14377,7 +14363,7 @@ dirname stdio.h
  @end example
  
  
@@ -1570,7 +1570,7 @@
  @section @command{pathchk}: Check file name validity and portability
  
  @pindex pathchk
-@@ -14211,7 +14197,7 @@ Exit status:
+@@ -14450,7 +14436,7 @@ Exit status:
  1 otherwise.
  @end display
  
@@ -1579,7 +1579,7 @@
  @section @command{mktemp}: Create temporary file or directory
  
  @pindex mktemp
-@@ -14376,7 +14362,7 @@ Exit status:
+@@ -14615,7 +14601,7 @@ Exit status:
  @end display
  
  
@@ -1588,7 +1588,7 @@
  @section @command{realpath}: Print the resolved file name.
  
  @pindex realpath
-@@ -14563,14 +14549,14 @@ which you are working: the current direc
+@@ -14804,14 +14790,14 @@ which you are working: the current direc
  so forth.  See also the user-related commands in the next section.
  
  @menu
@@ -1608,7 +1608,7 @@
  @section @command{pwd}: Print working directory
  
  @pindex pwd
-@@ -14613,7 +14599,7 @@ environment variable is set.
+@@ -14860,7 +14846,7 @@ Valid quoting styles are:
  @exitstatus
  
  
@@ -1617,7 +1617,7 @@
  @section @command{stty}: Print or change terminal characteristics
  
  @pindex stty
-@@ -15334,7 +15320,7 @@ or higher speeds.
+@@ -15585,7 +15571,7 @@ or higher speeds.
  @end table
  
  
@@ -1626,7 +1626,7 @@
  @section @command{printenv}: Print all or some environment variables
  
  @pindex printenv
-@@ -15369,7 +15355,7 @@ Exit status:
+@@ -15633,7 +15619,7 @@ Exit status:
  @end display
  
  
@@ -1635,7 +1635,7 @@
  @section @command{tty}: Print file name of terminal on standard input
  
  @pindex tty
-@@ -15417,17 +15403,17 @@ This section describes commands that pri
+@@ -15683,17 +15669,17 @@ This section describes commands that pri
  logins, groups, and so forth.
  
  @menu
@@ -1661,7 +1661,7 @@
  @section @command{id}: Print user identity
  
  @pindex id
-@@ -15523,7 +15509,7 @@ database to be consulted afresh, and so
+@@ -15789,7 +15775,7 @@ database to be consulted afresh, and so
  
  @exitstatus
  
@@ -1670,7 +1670,7 @@
  @section @command{logname}: Print current login name
  
  @pindex logname
-@@ -15544,7 +15530,7 @@ options}.
+@@ -15810,7 +15796,7 @@ options}.
  @exitstatus
  
  
@@ -1679,7 +1679,7 @@
  @section @command{whoami}: Print effective user name
  
  @pindex whoami
-@@ -15560,7 +15546,7 @@ options}.
+@@ -15826,7 +15812,7 @@ options}.
  @exitstatus
  
  
@@ -1688,7 +1688,7 @@
  @section @command{groups}: Print group names a user is in
  
  @pindex groups
-@@ -15587,7 +15573,7 @@ options}.
+@@ -15853,7 +15839,7 @@ options}.
  
  @exitstatus
  
@@ -1697,7 +1697,7 @@
  @section @command{users}: Print login names of users currently logged in
  
  @pindex users
-@@ -15622,7 +15608,7 @@ should not rely on its existence on non-
+@@ -15888,7 +15874,7 @@ should not rely on its existence on non-
  @exitstatus
  
  
@@ -1706,7 +1706,7 @@
  @section @command{who}: Print who is currently logged in
  
  @pindex who
-@@ -15751,7 +15737,7 @@ should not rely on its existence on non-
+@@ -16017,7 +16003,7 @@ should not rely on its existence on non-
  @exitstatus
  
  
@@ -1715,7 +1715,7 @@
  @section @command{pinky}: Print information about users
  
  @command{pinky} is a lightweight implementation of the @command{finger} command.
-@@ -15817,16 +15803,14 @@ This section describes commands that pri
+@@ -16083,16 +16069,14 @@ This section describes commands that pri
  information.
  
  @menu
@@ -1738,7 +1738,7 @@
  @section @command{date}: Print or set system date and time
  
  @pindex date
-@@ -16677,7 +16661,7 @@ date --date='2017-01-01 00:00:00 +0000'
+@@ -16943,7 +16927,7 @@ date --date='2017-01-01 00:00:00 +0000'
  @end itemize
  
  
@@ -1747,7 +1747,7 @@
  @section @command{arch}: Print machine hardware name
  
  @pindex arch
-@@ -16700,7 +16684,7 @@ not rely on its existence.
+@@ -16966,7 +16950,7 @@ not rely on its existence.
  @exitstatus
  
  
@@ -1756,7 +1756,7 @@
  @section @command{nproc}: Print the number of available processors
  
  @pindex nproc
-@@ -16738,7 +16722,7 @@ If possible, exclude this @var{number} o
+@@ -17004,7 +16988,7 @@ If possible, exclude this @var{number} o
  @exitstatus
  
  
@@ -1765,7 +1765,7 @@
  @section @command{uname}: Print system information
  
  @pindex uname
-@@ -16850,35 +16834,7 @@ Print the kernel version.
+@@ -17121,35 +17105,7 @@ Print the kernel version.
  @exitstatus
  
  
@@ -1802,7 +1802,7 @@
  @section @command{hostid}: Print numeric host identifier
  
  @pindex hostid
-@@ -16906,44 +16862,6 @@ existence.
+@@ -17177,44 +17133,6 @@ existence.
  
  @exitstatus
  
@@ -1847,7 +1847,7 @@
  @node SELinux context
  @chapter SELinux context
  
-@@ -16955,11 +16873,11 @@ This section describes commands for oper
+@@ -17226,11 +17144,11 @@ This section describes commands for oper
  contexts.
  
  @menu
@@ -1862,7 +1862,7 @@
  @section @command{chcon}: Change SELinux context of file
  
  @pindex chcon
-@@ -17044,7 +16962,7 @@ Set range @var{range} in the target secu
+@@ -17315,7 +17233,7 @@ Set range @var{range} in the target secu
  
  @exitstatus
  
@@ -1871,7 +1871,7 @@
  @section @command{runcon}: Run a command in specified SELinux context
  
  @pindex runcon
-@@ -17127,16 +17045,16 @@ different than the current one: a modifi
+@@ -17398,16 +17316,16 @@ different than the current one: a modifi
  user, etc.
  
  @menu
@@ -1895,7 +1895,7 @@
  @section @command{chroot}: Run a command with a different root directory
  
  @pindex chroot
-@@ -17248,7 +17166,7 @@ the exit status of @var{command} otherwi
+@@ -17521,7 +17439,7 @@ the exit status of @var{command} otherwi
  @end display
  
  
@@ -1904,7 +1904,7 @@
  @section @command{env}: Run a command in a modified environment
  
  @pindex env
-@@ -17864,7 +17782,7 @@ OLDUSER=gordon
+@@ -18168,7 +18086,7 @@ OLDUSER=gordon
  
  
  
@@ -1913,7 +1913,7 @@
  @section @command{nice}: Run a command with modified niceness
  
  @pindex nice
-@@ -17993,7 +17911,7 @@ $ sudo nice -n -1 nice
+@@ -18297,7 +18215,7 @@ $ sudo nice -n -1 nice
  @end example
  
  
@@ -1922,7 +1922,7 @@
  @section @command{nohup}: Run a command immune to hangups
  
  @pindex nohup
-@@ -18067,7 +17985,7 @@ If @env{POSIXLY_CORRECT} is set, interna
+@@ -18371,7 +18289,7 @@ If @env{POSIXLY_CORRECT} is set, interna
  instead of 125.
  
  
@@ -1931,7 +1931,7 @@
  @section @command{stdbuf}: Run a command with modified I/O stream buffering
  
  @pindex stdbuf
-@@ -18157,7 +18075,7 @@ the exit status of @var{command} otherwi
+@@ -18461,7 +18379,7 @@ the exit status of @var{command} otherwi
  @end display
  
  
@@ -1940,7 +1940,7 @@
  @section @command{timeout}: Run a command with a time limit
  
  @pindex timeout
-@@ -18292,102 +18210,6 @@ timeout -s INT 5s env --ignore-signal=IN
+@@ -18608,102 +18526,6 @@ timeout -s INT 5s env --ignore-signal=IN
  timeout -s INT -k 3s 5s env --ignore-signal=INT sleep 20
  @end example
  
@@ -2043,7 +2043,7 @@
  @node Delaying
  @chapter Delaying
  
-@@ -18385,11 +18219,11 @@ signal names and numbers.
+@@ -18713,11 +18535,11 @@ signal names and numbers.
  @c Perhaps @command{wait} or other commands should be described here also?
  
  @menu
@@ -2057,7 +2057,7 @@
  @section @command{sleep}: Delay for a specified time
  
  @pindex sleep
-@@ -18454,13 +18288,13 @@ options}.
+@@ -18782,13 +18604,13 @@ options}.
  These programs do numerically-related operations.
  
  @menu
@@ -2075,7 +2075,7 @@
  @section @command{factor}: Print prime factors
  
  @pindex factor
-@@ -18533,7 +18367,7 @@ Baillie--PSW primality test.@: @i{Math C
+@@ -18861,7 +18683,7 @@ Baillie--PSW primality test.@: @i{Math C
  @exitstatus
  
  
@@ -2084,7 +2084,7 @@
  @section @command{numfmt}: Reformat numbers
  
  @pindex numfmt
-@@ -18890,7 +18724,7 @@ $ LC_ALL=ta_IN numfmt --from=iec --forma
+@@ -19218,7 +19040,7 @@ $ LC_ALL=ta_IN numfmt --from=iec --forma
  @end example
  
  
@@ -2093,10 +2093,10 @@
  @section @command{seq}: Print numeric sequences
  
  @pindex seq
-@@ -19059,7 +18893,7 @@ Naively, a file's atime, mtime, and ctim
+@@ -19389,7 +19211,7 @@ directory or directories involved.
+ Naively, a file's atime, mtime, and ctime are set to the current time
  whenever you read, write, or change the attributes of the file
- respectively, and searching a directory counts as reading it.  A
- file's atime and mtime can also be set directly, via the
+ respectively.  A file's timestamps can also be set directly, via the
 -@command{touch} command (@pxref{touch invocation}).  In practice,
 +@command{touch} command (@pxref{touch}).  In practice,
  though, timestamps are not updated quite that way.
