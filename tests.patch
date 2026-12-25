@@ -15,6 +15,8 @@ Environment assumptions of the remaining tests:
   nohup                    no controlling terminal on the builders
   other-fs-tmpdir          under set -x mksh keeps tracing into the file a function
                            call had its stderr redirected to
+  paste/multi-byte         paste rejects CP1255 and runs in the C locale also when
+                           glibc has the right MB_CUR_MAX for it (glibc bug 35092)
 
 diff -ruN coreutils-8.27.orig/gnulib-tests/gnulib.mk coreutils-8.27/gnulib-tests/gnulib.mk
 --- coreutils-8.27.orig/gnulib-tests/gnulib.mk	2017-03-09 04:52:57.000000000 +0100
@@ -396,3 +398,23 @@ diff -ruN coreutils-9.13.orig/tests/other-fs-tmpdir coreutils-9.13/tests/other-f
  fi
  
 -test "$VERBOSE" = yes && set -x
+diff -ruN coreutils-9.13.orig/tests/paste/multi-byte.sh coreutils-9.13/tests/paste/multi-byte.sh
+--- coreutils-9.13.orig/tests/paste/multi-byte.sh
++++ coreutils-9.13/tests/paste/multi-byte.sh
+@@ -114,13 +114,9 @@
+ 
+   delims=$(env printf '\351\304')
+   paste -s -d "$delims" f3 > out || fail=1
+-  if test "$(locale ctype-mb-cur-max 2>/dev/null)" = 1; then
+-    # Since coreutils 9.13 we always take this path
+-    # as the CP1255 charset will be ignored and revert to C
+-    env printf '1\3512\3043\n' > exp || framework_failure_
+-  else
+-    env printf '1\351\3042\351\3043\n' > exp || framework_failure_
+-  fi
++  # Since coreutils 9.13 the CP1255 charset is ignored and reverts to C,
++  # whatever MB_CUR_MAX the locale itself has
++  env printf '1\3512\3043\n' > exp || framework_failure_
+   compare exp out || fail=1
+ fi
+ 
